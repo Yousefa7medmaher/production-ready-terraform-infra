@@ -1,10 +1,10 @@
-# joo-lab — Terraform AWS Elastic Beanstalk Infrastructure
+<p align="center"><img src="./.github/assets/header.svg" width="100%" alt="Elastic Beanstalk on AWS. A 3-tier VPC, load balancer and Beanstalk environment in Terraform, planned and applied from GitHub Actions."/></p>
 
 A production-style Terraform repository for deploying a Node.js application
 on AWS Elastic Beanstalk behind an Application Load Balancer and inside a
 purpose-built 3-tier VPC.
 
-## Project overview
+## <img src="./.github/assets/icon-overview.svg" width="30" align="top" alt=""/> Project overview
 
 This repository is built with modular Terraform patterns and a single
 environment configuration for `dev`.
@@ -16,7 +16,7 @@ Key goals:
 - Support remote state with an S3 backend plus DynamoDB locking
 - Provide bootstrap and destroy workflows for backend and dev infra
 
-## Repository structure
+## <img src="./.github/assets/icon-structure.svg" width="30" align="top" alt=""/> Repository structure
 
 | Path | Description |
 |---|---|
@@ -30,7 +30,7 @@ Key goals:
 | `bootstrap/` | Backend bootstrap config for S3 state bucket and DynamoDB lock table |
 | `.github/workflows/` | CI/CD workflows for plan/apply, bootstrap, and destruction |
 
-## Environment layout
+## <img src="./.github/assets/icon-structure.svg" width="30" align="top" alt=""/> Environment layout
 
 | File | Purpose |
 |---|---|
@@ -40,7 +40,7 @@ Key goals:
 | `environments/dev/terraform.tfvars` | Dev-specific variable values |
 | `environments/dev/versions.tf` | Terraform version and provider pins, plus remote backend config |
 
-## Backend bootstrap
+## <img src="./.github/assets/icon-warning.svg" width="30" align="top" alt=""/> Backend bootstrap
 
 The repository includes a standalone bootstrap module at `bootstrap/`.
 This module creates:
@@ -65,16 +65,15 @@ resources manually from GitHub Actions.
 - After bootstrap, update `environments/dev/versions.tf` to enable the S3 backend
   and run `terraform init -migrate-state`.
 
-## GitHub Actions workflows
+## <img src="./.github/assets/icon-cicd.svg" width="30" align="top" alt=""/> GitHub Actions workflows
 
 | Workflow | Purpose |
 |---|---|
-| `.github/workflows/terraform.yaml` | Plan and apply the dev environment on `main` push |
+| `.github/workflows/dev-environment.yaml` | Plan and apply the dev environment on `main` push |
 | `.github/workflows/bootstrap-backend.yaml` | Create Terraform backend resources in AWS |
-| `.github/workflows/destroy-backend.yaml` | Destroy backend resources created by bootstrap |
 | `.github/workflows/destroy-dev.yaml` | Destroy the dev environment infrastructure |
 
-## Local usage
+## <img src="./.github/assets/icon-usage.svg" width="30" align="top" alt=""/> Local usage
 
 ### Initialize and deploy dev environment
 
@@ -103,15 +102,15 @@ cd environments/dev
 terraform init -migrate-state
 ```
 
-## Recommended workflow
+## <img src="./.github/assets/icon-cicd.svg" width="30" align="top" alt=""/> Recommended workflow
 
 1. Bootstrap backend resources once.
 2. Enable remote state in `environments/dev/versions.tf`.
 3. Use the CI workflow on `main` for plan/apply.
-4. Use `destroy-dev.yaml` and `destroy-backend.yaml` only when you want
+4. Use `destroy-dev.yaml` only when you want
    to remove resources permanently.
 
-## Important variable summary
+## <img src="./.github/assets/icon-config.svg" width="30" align="top" alt=""/> Important variable summary
 
 | Variable | Purpose | Example |
 |---|---|---|
@@ -121,7 +120,7 @@ terraform init -migrate-state
 | `instance_type` | EC2 instance flavor for worker/EB instances | `t3.small` |
 | `alarm_email` | Email address for CloudWatch alarm subscriptions | `alerts@example.com` |
 
-## Notes and caveats
+## <img src="./.github/assets/icon-warning.svg" width="30" align="top" alt=""/> Notes and caveats
 
 - The `environments/dev` configuration is intentionally isolated from the
   bootstrap backend config.
